@@ -22,27 +22,49 @@ const STORAGE_KEYS = {
   quotes: 'kainumchok_quotes',
 };
 
-function readStorage<T>(key: string, fallback: T): T {
+function readStorage<T>(key: string, fallback: T, validate?: (val: unknown) => val is T): T {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    const parsed: unknown = JSON.parse(raw);
+    if (validate && !validate(parsed)) return fallback;
+    return parsed as T;
   } catch {
     return fallback;
   }
 }
 
+const isValidLang = (val: unknown): val is Language =>
+  val === 'th' || val === 'en' || val === 'mm';
+
+const isValidCart = (val: unknown): val is CartItem[] =>
+  Array.isArray(val) &&
+  val.every(
+    (item) =>
+      item &&
+      typeof item === 'object' &&
+      typeof (item as CartItem).productId === 'string' &&
+      typeof (item as CartItem).pricePerKg === 'number' &&
+      typeof (item as CartItem).kg === 'number' &&
+      (item as CartItem).name &&
+      typeof (item as CartItem).name.th === 'string'
+  );
+
+const isValidArray = <T,>(val: unknown): val is T[] => Array.isArray(val);
+
 export default function App() {
-  const [lang, setLang] = useState<Language>(() => readStorage<Language>(STORAGE_KEYS.lang, 'th'));
+  const [lang, setLang] = useState<Language>(() =>
+    readStorage<Language>(STORAGE_KEYS.lang, 'th', isValidLang)
+  );
   const [activeView, setActiveView] = useState<ActiveView>('orders');
   const [cart, setCart] = useState<CartItem[]>(() =>
-    readStorage<CartItem[]>(STORAGE_KEYS.cart, INITIAL_CART_ITEMS)
+    readStorage<CartItem[]>(STORAGE_KEYS.cart, INITIAL_CART_ITEMS, isValidCart)
   );
   const [ledgerEntries, setLedgerEntries] = useState<LedgerEntry[]>(() =>
-    readStorage<LedgerEntry[]>(STORAGE_KEYS.ledger, INITIAL_LEDGER_ENTRIES)
+    readStorage<LedgerEntry[]>(STORAGE_KEYS.ledger, INITIAL_LEDGER_ENTRIES, isValidArray)
   );
   const [sentQuotes, setSentQuotes] = useState<SentQuotation[]>(() =>
-    readStorage<SentQuotation[]>(STORAGE_KEYS.quotes, [])
+    readStorage<SentQuotation[]>(STORAGE_KEYS.quotes, [], isValidArray)
   );
   const [customerName, setCustomerName] = useState('');
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
