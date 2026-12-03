@@ -1,10 +1,14 @@
+import brandLogoImg from '../assets/images/kainumchok_logo_1796285952324.jpg';
+import priceSheetImg from '../assets/images/poultry_price_sheet_1796285952933.jpg';
+import chickenThighImg from '../assets/images/chicken_thigh_fresh_1796285952918.jpg';
+import chickenLegQuarterImg from '../assets/images/chicken_leg_quarter_1796285953500.jpg';
+import kskSkeweredImg from '../assets/images/khao_suan_kwang_skewered_1796285953801.jpg';
+import kskWholeImg from '../assets/images/khao_suan_kwang_whole_1796285954186.jpg';
 import { LedgerEntry, Product } from '../types';
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBjlvprIuUVf7KjR455wzDWkybaTVe57Z_o0EYpvtxu1LURcGuS9TzWFLzzbtr_keUlbCazwHd0lZxcUftqGh7sDXm7dJs1fTszzSMjBOB8AT76wWCKRsI56av6USSIQejF1xKCg11gs8iCck-u-m287wU3eE_uwxhSEwsQobgf9Gqtm2VSySm4-JnEdaMy0MRBIGHP0GQFuLQQxbzJKZJqXDAxm5vpnebeBI6GX0nY1c9z1m1qmZC2Oa6z';
+export const BRAND_LOGO_URL = brandLogoImg;
 
-export const PRICE_SHEET_IMAGE_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCSB5Rhlu-6j0Llv_OBERpvtOGE0RSqDysIK5kutOItqphhCDLv0sYmYfbwV6l5uiGDQIn0TLzNQw-d7Y8y0HBo6jvjsTgLI1d4psG09bALsxpklutZHH27qdnYjM8Gcldeodrg61cNM7FQaxWkcVRWkiZGRSI2T5GNe3E6-Qldr8mUmz3YwQXBRp8gDQpgvYe9-2JxBK2b45lN5dDzuTjJFlsY57SIu1y4MVOhJ_oRQw21xR_tJC66M98';
+export const PRICE_SHEET_IMAGE_URL = priceSheetImg;
 
 export const PRODUCTS: Product[] = [
   {
@@ -25,8 +29,7 @@ export const PRODUCTS: Product[] = [
     },
     badge: { th: '5 KG/ถุง', en: '5 KG/Bag', mm: '5 KG/အိတ်' },
     badgeTone: 'secondary',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDwqWDhIeBUeZ1v00VJqp4p2zaV3okZMzNs6s4cDH12W_Ga0mD_qAKsK3Ln6tt7o11xvBJTjw4J6qIBNxInws8e1FrBLp93K9-b5GOUWOLwtNvLxjqaGYtHSTysPM8CX9UWGNdOX3CXsYRG2M9dhsotO301CBR8bwyhcZMTGRfkWod9XqyYRow5dJRO7ksg5IZmU3IRIjDEEhA1IO47qOrYYUMpLG-eg4fr7hVdajlOERpKT8ZnOPOQS9ov',
+    imageUrl: chickenThighImg,
     featured: true,
   },
   {
@@ -47,8 +50,7 @@ export const PRODUCTS: Product[] = [
     },
     badge: { th: '5 KG/ถุง', en: '5 KG/Bag', mm: '5 KG/အိတ်' },
     badgeTone: 'secondary',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD5Hzagh6sQhMq1ypxhbgLjj-satSo58V8wmHCuz8ms40Y2KzMdL6m4WugLpfcgFKEbYCGd9UZCtPR8kowf4kWjfCu5fnlazhV1_ozQNBjmVPaTlUs9coOu_cqteCQFxOi_0_31VWdrU_z2rKJy7qxWGnp12xlKQ2ODn9thENatNizFYrCP8iqXoIWq7fZrf33-cb6Bi2adq5itT0wt6sdZrLCWdvrI3od5d2-gpTJPh9v7wrv9l9-qGNRK',
+    imageUrl: chickenLegQuarterImg,
     featured: true,
   },
   {
@@ -69,8 +71,7 @@ export const PRODUCTS: Product[] = [
     },
     badge: { th: 'ขายดี', en: 'Best Seller', mm: 'အရောင်းရဆုံး' },
     badgeTone: 'primary',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCls1D0xPoGwnADlXK2Tx8Jdb7qFGujmEGI70YErTOt7G5flriAAqlNcJKJwcKW-AKuxD9B5pA-RSTjO8U37aDwIJI8b0G9bt6QT1yo9JIu_cFnrNz0h2g9Jcwr7RiWUYT8us8SMaIA824ib4LfQ6p00XdHf7S65BiqjEIacsUxV8eleuaYveSjtVlsI8TevIRMJz9jRNroHCIyCi_-WmM6BullPROv-FsI6_v89ivizCGPqVTPGw1SV9s',
+    imageUrl: kskSkeweredImg,
     featured: true,
   },
   {
@@ -91,8 +92,7 @@ export const PRODUCTS: Product[] = [
     },
     badge: { th: '10 ตัว/แพ็ค', en: '10 Birds/Pack', mm: '၁၀ ကောင်/ထုပ်' },
     badgeTone: 'secondary',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDVef2g63R6WVfOCuFF_Ry-_Wj_IP1zvK6kiKoFSoBZbkM-FAbfPDdntFdfrNmkMBr28y21XyCZZv5OrNRyD369fBDMe2qkgq-FSkLqdgkdwaGp0X9FUGMreaxZRvg-Bcy2_hPPBd_3yWWmNxhysXi-dz-XHxKMFUuP4nnGg6P4x474LgYFCyPJKW8PoW24-gYNcaYHQWRUKEXP2KjQCIQulwPu5BM8DPX9IWsh2vmFns97FQMiNVYZ6xlTF54hDbmC',
+    imageUrl: kskWholeImg,
     featured: true,
   },
   {
