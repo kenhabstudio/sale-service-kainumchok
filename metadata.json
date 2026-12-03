@@ -1,0 +1,6 @@
+{
+  "name": "Kai Nam Chok Poultry Wholesale",
+  "description": "ระบบสั่งซื้อผลิตภัณฑ์เนื้อไก่ บัญชีรายรับ-รายจ่าย และจัดทำใบเสนอราคาสำหรับบริษัท ไก่นำโชค จำกัด (Siam Feed & Food)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
